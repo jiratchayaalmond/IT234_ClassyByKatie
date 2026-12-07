@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>Dashboard</h1><p class="sub">ภาพรวมร้าน · ข้อมูล ณ วันที่ {{ today }}</p></div>
+  <a class="btn" href="{{ url_for('appointment_add') }}">+ เพิ่มนัดหมาย</a>
+</div>
+
+<div class="grid g4" style="margin-bottom:20px">
+  <div class="stat"><div class="label">ลูกค้าทั้งหมด</div><div class="value">{{ stats.customers }}</div><div class="hint">คน</div></div>
+  <div class="stat"><div class="label">นัดหมายทั้งหมด</div><div class="value">{{ stats.appointments }}</div><div class="hint">รอให้บริการ {{ stats.booked }} คิว</div></div>
+  <div class="stat"><div class="label">ช่างที่ทำงานอยู่</div><div class="value">{{ stats.staff }}</div><div class="hint">บริการ {{ stats.services }} รายการ</div></div>
+  <div class="stat"><div class="label">รายได้รวม</div><div class="value">฿{{ stats.revenue|baht }}</div><div class="hint">จากตาราง Payments</div></div>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <h2>รายได้แยกตามหมวดบริการ</h2>
+    <table>
+      {% for r in by_category %}
+      <tr>
+        <td style="width:110px">{{ r.category }}</td>
+        <td><div class="bar"><span style="width:{{ (r.revenue / max_rev * 100)|round(1) }}%"></span></div></td>
+        <td class="num" style="width:90px">฿{{ r.revenue|baht }}</td>
+        <td class="num muted small" style="width:60px">{{ r.jobs }} งาน</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>คิวที่กำลังจะมาถึง</h2>
+    <table>
+      <tr><th>วันที่</th><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>ช่าง</th></tr>
+      {% for u in upcoming %}
+      <tr><td>{{ u.appointment_date }}</td><td>{{ u.start_time }}</td><td>{{ u.customer }}</td>
+          <td>{{ u.service_name }}</td><td>{{ u.staff }}</td></tr>
+      {% else %}<tr><td colspan="5" class="muted">ไม่มีคิวที่รออยู่</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>ผลงานช่างและค่าคอมมิชชัน</h2>
+  <table>
+    <tr><th>ช่าง</th><th>ตำแหน่ง</th><th class="num">งานที่เสร็จ</th><th class="num">ยอดขาย (฿)</th>
+        <th class="num">อัตราคอมฯ</th><th class="num">ค่าคอมฯ (฿)</th></tr>
+    {% for s in staff_perf %}
+    <tr><td>{{ s.nickname }}</td><td>{{ s.position }}</td><td class="num">{{ s.jobs }}</td>
+        <td class="num">{{ s.revenue|baht }}</td><td class="num">{{ (s.commission_rate*100)|round|int }}%</td>
+        <td class="num">{{ s.commission|baht }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

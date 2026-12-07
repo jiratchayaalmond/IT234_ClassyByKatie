@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="sub">ชื่อบริการห้ามซ้ำ (UNIQUE) · ราคาต้องไม่ติดลบ และเวลาต้องมากกว่า 0 (CHECK)</p>
+<div class="card form">
+<form method="post">
+  <div class="row2">
+    <div class="field"><label>ชื่อบริการ <span class="req">*</span></label>
+      <input name="service_name" value="{{ item.service_name if item }}" required></div>
+    <div class="field"><label>หมวด <span class="req">*</span></label>
+      <select name="category">{% for c in categories %}<option {{ 'selected' if item and item.category == c }}>{{ c }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="row2">
+    <div class="field"><label>ระยะเวลา (นาที) <span class="req">*</span></label>
+      <input type="number" min="1" name="duration_min" value="{{ item.duration_min if item }}" required></div>
+    <div class="field"><label>ราคา (บาท) <span class="req">*</span></label>
+      <input type="number" min="0" step="1" name="price" value="{{ item.price if item }}" required></div>
+  </div>
+  <div class="field"><label>รายละเอียด</label>
+    <textarea name="description" rows="2">{{ item.description if item and item.description }}</textarea></div>
+  <button class="btn">บันทึก</button>
+  <a class="btn light" href="{{ url_for('services') }}">ยกเลิก</a>
+</form>
+</div>
+{% endblock %}

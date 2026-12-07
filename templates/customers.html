@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}ลูกค้า{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>ลูกค้า (Customers)</h1><p class="sub">จำนวนครั้งที่มาใช้บริการนับจากตาราง Appointments (LEFT JOIN)</p></div>
+  <a class="btn" href="{{ url_for('customer_add') }}">+ เพิ่มลูกค้า</a>
+</div>
+<div class="card">
+  <form class="filters" method="get">
+    <input name="q" value="{{ q }}" placeholder="ค้นหาชื่อ / เบอร์โทร" style="min-width:260px">
+    <button class="btn light">ค้นหา</button>
+  </form>
+  <table>
+    <tr><th>#</th><th>ชื่อ-นามสกุล</th><th>เบอร์โทร</th><th>อีเมล</th><th>หมายเหตุ</th>
+        <th class="num">มาแล้ว</th><th>ล่าสุด</th><th></th></tr>
+    {% for r in rows %}
+    <tr>
+      <td class="muted">{{ r.customer_id }}</td>
+      <td><a href="{{ url_for('customer_detail', id=r.customer_id) }}">{{ r.full_name }}</a></td>
+      <td>{{ r.phone }}</td><td>{{ r.email or '-' }}</td>
+      <td class="small">{{ r.note or '-' }}</td>
+      <td class="num">{{ r.visits }}</td><td>{{ r.last_visit or '-' }}</td>
+      <td><div class="actions">
+        <a class="btn sm light" href="{{ url_for('customer_edit', id=r.customer_id) }}">แก้ไข</a>
+        <form method="post" action="{{ url_for('customer_delete', id=r.customer_id) }}"
+              onsubmit="return confirm('ยืนยันลบลูกค้า {{ r.full_name }} ?')"><button class="btn sm danger">ลบ</button></form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

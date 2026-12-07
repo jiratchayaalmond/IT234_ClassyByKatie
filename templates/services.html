@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}บริการ{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>บริการ (Services)</h1><p class="sub">รายการบริการและราคา · จำนวนครั้งที่ถูกจองนับจาก Appointments</p></div>
+  <a class="btn" href="{{ url_for('service_add') }}">+ เพิ่มบริการ</a>
+</div>
+<div class="card">
+  <table>
+    <tr><th>#</th><th>ชื่อบริการ</th><th>หมวด</th><th class="num">เวลา (นาที)</th><th class="num">ราคา (฿)</th>
+        <th>รายละเอียด</th><th class="num">ถูกจอง</th><th></th></tr>
+    {% for r in rows %}
+    <tr>
+      <td class="muted">{{ r.service_id }}</td><td><b>{{ r.service_name }}</b></td>
+      <td><span class="badge Walk-in">{{ r.category }}</span></td>
+      <td class="num">{{ r.duration_min }}</td><td class="num">{{ r.price|baht }}</td>
+      <td class="small muted">{{ r.description or '-' }}</td><td class="num">{{ r.times_booked }}</td>
+      <td><div class="actions">
+        <a class="btn sm light" href="{{ url_for('service_edit', id=r.service_id) }}">แก้ไข</a>
+        <form method="post" action="{{ url_for('service_delete', id=r.service_id) }}"
+              onsubmit="return confirm('ยืนยันลบบริการ {{ r.service_name }} ?')"><button class="btn sm danger">ลบ</button></form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

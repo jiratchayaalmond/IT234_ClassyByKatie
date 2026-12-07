@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}การชำระเงิน{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>การชำระเงิน (Payments)</h1><p class="sub">JOIN 5 ตาราง: Payments → Appointments → Customers / Services / Staff</p></div>
+  <a class="btn" href="{{ url_for('payment_add') }}">+ บันทึกการชำระเงิน</a>
+</div>
+<div class="card">
+  <table>
+    <tr><th>#</th><th>วันเวลาชำระ</th><th>นัดหมาย</th><th>ลูกค้า</th><th>บริการ</th><th>ช่าง</th>
+        <th>ช่องทาง</th><th class="num">ส่วนลด</th><th class="num">ยอดชำระ (฿)</th><th></th></tr>
+    {% for r in rows %}
+    <tr>
+      <td class="muted">{{ r.payment_id }}</td><td>{{ r.paid_at }}</td><td>#{{ r.appointment_id }}</td>
+      <td>{{ r.customer }}</td><td>{{ r.service_name }}</td><td>{{ r.staff }}</td>
+      <td>{{ r.method }}</td><td class="num">{{ r.discount|baht }}</td><td class="num"><b>{{ r.amount|baht }}</b></td>
+      <td><div class="actions">
+        <a class="btn sm light" href="{{ url_for('payment_edit', id=r.payment_id) }}">แก้ไข</a>
+        <form method="post" action="{{ url_for('payment_delete', id=r.payment_id) }}"
+              onsubmit="return confirm('ยืนยันลบรายการชำระเงิน #{{ r.payment_id }} ?')"><button class="btn sm danger">ลบ</button></form>
+      </div></td>
+    </tr>
+    {% endfor %}
+    <tr><td colspan="8" class="num"><b>รวมทั้งหมด</b></td><td class="num"><b>{{ total|baht }}</b></td><td></td></tr>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}ช่าง{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>ช่าง (Staff)</h1><p class="sub">จำนวนคิวทั้งหมดนับจากตาราง Appointments</p></div>
+  <a class="btn" href="{{ url_for('staff_add') }}">+ เพิ่มช่าง</a>
+</div>
+<div class="card">
+  <table>
+    <tr><th>#</th><th>ชื่อเล่น</th><th>ชื่อ-นามสกุล</th><th>เบอร์โทร</th><th>ตำแหน่ง</th>
+        <th class="num">คอมฯ</th><th>เริ่มงาน</th><th class="num">คิว</th><th>สถานะ</th><th></th></tr>
+    {% for r in rows %}
+    <tr>
+      <td class="muted">{{ r.staff_id }}</td><td><b>{{ r.nickname or '-' }}</b></td><td>{{ r.full_name }}</td>
+      <td>{{ r.phone }}</td><td>{{ r.position }}</td>
+      <td class="num">{{ (r.commission_rate*100)|round|int }}%</td><td>{{ r.hire_date }}</td>
+      <td class="num">{{ r.total_jobs }}</td>
+      <td>{% if r.is_active %}<span class="badge Completed">ทำงานอยู่</span>{% else %}<span class="badge Cancelled">ไม่ได้ทำงาน</span>{% endif %}</td>
+      <td><div class="actions">
+        <a class="btn sm light" href="{{ url_for('staff_edit', id=r.staff_id) }}">แก้ไข</a>
+        <form method="post" action="{{ url_for('staff_delete', id=r.staff_id) }}"
+              onsubmit="return confirm('ยืนยันลบช่าง {{ r.nickname }} ?')"><button class="btn sm danger">ลบ</button></form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="sub">ช่องที่มี <span style="color:var(--red)">*</span> ห้ามว่าง (NOT NULL) · เบอร์โทรและอีเมลห้ามซ้ำ (UNIQUE)</p>
+<div class="card form">
+<form method="post">
+  <div class="field"><label>ชื่อ-นามสกุล <span class="req">*</span></label>
+    <input name="full_name" value="{{ item.full_name if item }}" required></div>
+  <div class="row2">
+    <div class="field"><label>เบอร์โทร <span class="req">*</span></label>
+      <input name="phone" value="{{ item.phone if item }}" pattern="0[0-9]{8,9}" title="เบอร์โทร 9-10 หลัก ขึ้นต้นด้วย 0" required></div>
+    <div class="field"><label>อีเมล</label>
+      <input type="email" name="email" value="{{ item.email if item and item.email }}"></div>
+  </div>
+  <div class="field"><label>วันเกิด</label>
+    <input type="date" name="birth_date" value="{{ item.birth_date if item and item.birth_date }}"></div>
+  <div class="field"><label>หมายเหตุ (เช่น แพ้น้ำยา / สีที่ชอบ)</label>
+    <textarea name="note" rows="2">{{ item.note if item and item.note }}</textarea></div>
+  <button class="btn">บันทึก</button>
+  <a class="btn light" href="{{ url_for('customers') }}">ยกเลิก</a>
+</form>
+</div>
+{% endblock %}

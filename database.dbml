@@ -1,0 +1,47 @@
+// วางโค้ดนี้ที่ https://dbdiagram.io เพื่อสร้าง ER Diagram
+Table Customers {
+  customer_id integer [pk, increment]
+  full_name text [not null]
+  phone text [not null, unique]
+  email text [unique]
+  birth_date date
+  note text
+  created_at datetime [not null]
+}
+Table Staff {
+  staff_id integer [pk, increment]
+  full_name text [not null]
+  nickname text
+  phone text [not null, unique]
+  position text [not null]
+  commission_rate real [not null]
+  hire_date date [not null]
+  is_active integer [not null]
+}
+Table Services {
+  service_id integer [pk, increment]
+  service_name text [not null, unique]
+  category text [not null]
+  duration_min integer [not null]
+  price real [not null]
+  description text
+}
+Table Appointments {
+  appointment_id integer [pk, increment]
+  customer_id integer [not null, ref: > Customers.customer_id]
+  staff_id integer [not null, ref: > Staff.staff_id]
+  service_id integer [not null, ref: > Services.service_id]
+  appointment_date date [not null]
+  start_time text [not null]
+  booking_type text [not null]
+  status text [not null]
+  note text
+}
+Table Payments {
+  payment_id integer [pk, increment]
+  appointment_id integer [not null, unique, ref: - Appointments.appointment_id]
+  amount real [not null]
+  discount real [not null]
+  method text [not null]
+  paid_at datetime [not null]
+}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="sub">อัตราค่าคอมมิชชันต้องอยู่ระหว่าง 0 – 1 (CHECK) เช่น 0.10 = 10%</p>
+<div class="card form">
+<form method="post">
+  <div class="row2">
+    <div class="field"><label>ชื่อ-นามสกุล <span class="req">*</span></label>
+      <input name="full_name" value="{{ item.full_name if item }}" required></div>
+    <div class="field"><label>ชื่อเล่น</label>
+      <input name="nickname" value="{{ item.nickname if item and item.nickname }}"></div>
+  </div>
+  <div class="row2">
+    <div class="field"><label>เบอร์โทร <span class="req">*</span></label>
+      <input name="phone" value="{{ item.phone if item }}" pattern="0[0-9]{8,9}" required></div>
+    <div class="field"><label>ตำแหน่ง <span class="req">*</span></label>
+      <select name="position">{% for p in positions %}<option {{ 'selected' if item and item.position == p }}>{{ p }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="row2">
+    <div class="field"><label>อัตราคอมมิชชัน <span class="req">*</span></label>
+      <input type="number" step="0.01" min="0" max="1" name="commission_rate" value="{{ item.commission_rate if item else 0.10 }}" required></div>
+    <div class="field"><label>วันที่เริ่มงาน <span class="req">*</span></label>
+      <input type="date" name="hire_date" value="{{ item.hire_date if item }}" required></div>
+  </div>
+  <div class="field"><label style="display:flex;gap:8px;align-items:center;font-weight:500">
+    <input type="checkbox" name="is_active" value="1" style="width:auto" {{ 'checked' if not item or item.is_active|string in ['1','True'] }}> ยังทำงานอยู่</label></div>
+  <button class="btn">บันทึก</button>
+  <a class="btn light" href="{{ url_for('staff') }}">ยกเลิก</a>
+</form>
+</div>
+{% endblock %}

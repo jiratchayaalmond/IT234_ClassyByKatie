@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}นัดหมาย{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>นัดหมาย (Appointments)</h1><p class="sub">ข้อมูลจาก JOIN ตาราง Appointments + Customers + Staff + Services + Payments</p></div>
+  <a class="btn" href="{{ url_for('appointment_add') }}">+ เพิ่มนัดหมาย</a>
+</div>
+<div class="card">
+  <form class="filters" method="get">
+    <input name="q" value="{{ q }}" placeholder="ค้นหาชื่อลูกค้า / เบอร์โทร / บริการ" style="min-width:280px">
+    <select name="status">
+      <option value="">ทุกสถานะ</option>
+      {% for s in statuses %}<option {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}
+    </select>
+    <button class="btn light">กรอง</button>
+  </form>
+  <table>
+    <tr><th>#</th><th>วันที่ / เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>ช่าง</th><th>ประเภท</th>
+        <th>สถานะ</th><th class="num">ราคา</th><th></th></tr>
+    {% for r in rows %}
+    <tr>
+      <td class="muted">{{ r.appointment_id }}</td>
+      <td>{{ r.appointment_date }}<br><span class="muted small">{{ r.start_time }} น.</span></td>
+      <td>{{ r.customer }}<br><span class="muted small">{{ r.phone }}</span></td>
+      <td>{{ r.service_name }}</td>
+      <td>{{ r.staff }}</td>
+      <td><span class="badge {{ r.booking_type }}">{{ r.booking_type }}</span></td>
+      <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+      <td class="num">{{ r.price|baht }}{% if r.payment_id %}<br><span class="small" style="color:var(--green)">ชำระแล้ว</span>{% endif %}</td>
+      <td><div class="actions">
+        {% if not r.payment_id and r.status in ['Booked','Completed'] %}
+        <a class="btn sm light" href="{{ url_for('payment_add', appointment_id=r.appointment_id) }}">ชำระเงิน</a>
+        {% endif %}
+        <a class="btn sm light" href="{{ url_for('appointment_edit', id=r.appointment_id) }}">แก้ไข</a>
+        <form method="post" action="{{ url_for('appointment_delete', id=r.appointment_id) }}"
+              onsubmit="return confirm('ยืนยันลบนัดหมาย #{{ r.appointment_id }} ?')">
+          <button class="btn sm danger">ลบ</button></form>
+      </div></td>
+    </tr>
+    {% else %}<tr><td colspan="9" class="muted">ไม่พบข้อมูล</td></tr>{% endfor %}
+  </table>
+  <p class="muted small">ทั้งหมด {{ rows|length }} รายการ</p>
+</div>
+{% endblock %}
